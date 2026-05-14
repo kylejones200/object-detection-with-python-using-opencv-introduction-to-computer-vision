@@ -13,15 +13,15 @@ Object detection is a computer vision task that involves detecting and localizin
 
 OpenCV provides a variety of object detection algorithms that use different techniques such as feature-based, template matching, and deep learning-based approaches. Some of the popular object detection algorithms provided by OpenCV are:
 
-- **Cascade Classifier**
-- **HOG (Histogram of Oriented Gradients) Detector**
-- **DNN (Deep Neural Network) based Detector**
+- Cascade Classifier
+- HOG (Histogram of Oriented Gradients) Detector
+- DNN (Deep Neural Network) based Detector
 
-**Cascade Classifier:** Cascade classifier is a traditional computer vision-based algorithm for object detection. It uses a Haar-like feature-based approach to detect objects. The algorithm involves training a classifier on positive and negative samples of the object to be detected. The trained classifier is then used to scan the input image and detect the object by matching the Haar-like features.
+Cascade Classifier: Cascade classifier is a traditional computer vision-based algorithm for object detection. It uses a Haar-like feature-based approach to detect objects. The algorithm involves training a classifier on positive and negative samples of the object to be detected. The trained classifier is then used to scan the input image and detect the object by matching the Haar-like features.
 
-**HOG Detector:** HOG detector is a feature-based algorithm that uses the Histogram of Oriented Gradients (HOG) features to detect objects. HOG features capture the local structure of an image and are invariant to changes in lighting and contrast. The algorithm involves training a classifier on positive and negative samples of the object to be detected. The trained classifier is then used to scan the input image and detect the object by matching the HOG features.
+HOG Detector: HOG detector is a feature-based algorithm that uses the Histogram of Oriented Gradients (HOG) features to detect objects. HOG features capture the local structure of an image and are invariant to changes in lighting and contrast. The algorithm involves training a classifier on positive and negative samples of the object to be detected. The trained classifier is then used to scan the input image and detect the object by matching the HOG features.
 
-**DNN based Detector:** DNN based detector is a deep learning-based algorithm that uses a pre­ trained neural network to detect objects. The neural network is trained on a large dataset of images and can detect objects with high accuracy. The algorithm involves loading the pre­ trained neural network and using it to detect objects in the input image.
+DNN based Detector: DNN based detector is a deep learning-based algorithm that uses a pre­ trained neural network to detect objects. The neural network is trained on a large dataset of images and can detect objects with high accuracy. The algorithm involves loading the pre­ trained neural network and using it to detect objects in the input image.
 
 Let's take an example of object detection using the Cascade Classifier algorithm in OpenCV. We will detect faces in an input image using the pre-trained face detection cascade classifier.
 
@@ -108,7 +108,7 @@ The rectangle() function takes the input image, the top-left and bottom-right co
 
 In conclusion, OpenCV provides a variety of algorithms for object detection, each with its own strengths and weaknesses. By selecting the appropriate algorithm and tuning its parameters, we can detect objects in images with high accuracy and efficiency.
 
-**Extracting Image Features:**
+Extracting Image Features:
 
 Extracting and describing image features is a critical step in many computer vision applications such as object detection, image matching, and image retrieval. Here are the steps for extracting and describing image features using techniques such as Harris corners, SIFT, and SURF:
 
@@ -123,9 +123,9 @@ Harris corner detection is a technique for detecting the corners or key points i
 
 • Threshold the Harris response function to obtain a set of corner points.
 
-**Syntax:** cv2.cornerHarris(src, dest, blockSize, kSize, freeParameter, borderType)
+Syntax: cv2.cornerHarris(src, dest, blockSize, kSize, freeParameter, borderType)
 
-**Parameters:**
+Parameters:
 
 • src --- Input Image (Single-channel, 8-bit or floating-point)
 
@@ -215,15 +215,15 @@ plt.imshow(img_keypoints)
 plt.show()
 ```
 
-**SIFT (Scale-Invariant Feature Transform)** and **SURF (Speeded Up Robust Features)** are two popular feature detection and description algorithms in computer vision, and they were both originally implemented in OpenCV.
+SIFT (Scale-Invariant Feature Transform) and SURF (Speeded Up Robust Features) are two popular feature detection and description algorithms in computer vision, and they were both originally implemented in OpenCV.
 
-However, SIFT and SURF are **patented algorithms,** which means that they are not free to use for commercial purposes. As a result, the default installation of OpenCV no longer includes these algorithms. Instead, you can use other feature detection and description algorithms such as ORB or AKAZE.
+However, SIFT and SURF are patented algorithms, which means that they are not free to use for commercial purposes. As a result, the default installation of OpenCV no longer includes these algorithms. Instead, you can use other feature detection and description algorithms such as ORB or AKAZE.
 
 If you still want to use SIFT or SURF in your non-commercial projects, you can build OpenCV from source with the OPENCV \_ENABLE_NONFREE flag enabled. This will include the SIFT and SURF algorithms in your installation.
 
 It's important to note that SIFT and SURF are not the most efficient algorithms for feature detection and description, especially on large datasets. Newer algorithms such as ORB and AKAZE are faster and more accurate, and are free to use for commercial purposes.
 
-**Oriented FAST and Rotated BRIEF (ORB)**
+Oriented FAST and Rotated BRIEF (ORB)
 
 ORB (Oriented FAST and Rotated BRIEF), which is another popular feature detection and description algorithm in OpenCV.
 
@@ -255,7 +255,7 @@ plt.show()
 
 In the code above, we first load an image using cv2.imread(). We then initialize the ORB detector using cv2.ORB_create(). We detect and compute the keypoints and descriptors using orb.detectAndCompute(). Finally, we draw the keypoints on the image using cv2.drawKeypoints() and display the image using cv2.imshow().
 
-**ORB:**
+ORB:
 
 ``` 
 # the keypoints and then match the
