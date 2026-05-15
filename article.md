@@ -89,9 +89,8 @@ hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
 # read the input image
 img = cv2.imread('Facial_Images/Pedestrian_l.jpg') plt.imshow(img)
 plt.show()
-```
 
-``` 
+
 # detect pedestrians in the input image
 pedestrians, weights= hog.detectMultiScale(img, winStride=(8,8), padding=(32,32), sc,
 

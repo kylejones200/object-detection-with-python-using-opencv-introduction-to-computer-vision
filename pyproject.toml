@@ -1,0 +1,9 @@
+[project]
+name = "object-detection-with-python-using-opencv-introduc"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "imageai>=3.0.3",
+    "opencv-python>=4.13.0.92",
+    "wget>=3.2",
+]
