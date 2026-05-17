@@ -1,3 +1,8 @@
+# Local config and generated outputs
+config.local.yaml
+outputs/
+Facial_Images/
+
 # Python
 __pycache__/
 *.pyc

@@ -1,0 +1,9 @@
+# Copy to config.local.yaml for machine-specific overrides (gitignored).
+
+# demos:
+#   - cascade
+#   - hog
+
+# output:
+#   show_figures: false
+#   save_figures: true
