@@ -3,6 +3,14 @@
 Published: 2023-10-24
 Medium: [https://medium.com/@kyle-t-jones/object-detection-with-python-using-opencv-introduction-to-computer-vision-74508c39191d](https://medium.com/@kyle-t-jones/object-detection-with-python-using-opencv-introduction-to-computer-vision-74508c39191d)
 
+## Business context
+
+Object detection is a computer vision task that involves detecting and localizing objects within an image. This task is of great importance in many applications such as self-driving cars, surveillance systems, and object recognition. OpenCV is an open-source computer vision library that provides a variety of functions to perform object detection tasks.
+
+OpenCV provides a variety of object detection algorithms that use different techniques such as feature-based, template matching, and deep learning-based approaches. Some of the popular object detection algorithms provided by OpenCV are:
+
+- Cascade Classifier - HOG (Histogram of Oriented Gradients) Detector - DNN (Deep Neural Network) based Detector
+
 ## About
 
 Runnable demos from `article.md`: Haar cascades, HOG pedestrians, Harris corners, SIFT/ORB keypoints, and ORB matching. Sample images download automatically on first run.
