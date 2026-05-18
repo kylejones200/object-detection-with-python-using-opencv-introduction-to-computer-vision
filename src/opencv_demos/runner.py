@@ -6,18 +6,24 @@ from pathlib import Path
 from typing import Any
 
 from opencv_demos.assets import ensure_assets
-from opencv_demos.config import ALL_DEMOS, configure_logging, load_config, selected_demos
+from opencv_demos.config import (
+    ALL_DEMOS,
+    configure_logging,
+    load_config,
+    selected_demos,
+)
 from opencv_demos.demos import DEMOS
 from opencv_demos.paths import DEFAULT_CONFIG_PATH
 
 logger = logging.getLogger(__name__)
 
 
-def run(config_path: Path | str | None = None, demos: list[str] | None = None) -> dict[str, Any]:
+def run(
+    config_path: Path | str | None = None, demos: list[str] | None = None
+) -> dict[str, Any]:
     cfg = load_config(config_path)
     configure_logging(cfg)
     ensure_assets(cfg)
-
     names = selected_demos(cfg, demos)
     unknown = [name for name in names if name not in DEMOS]
     if unknown:

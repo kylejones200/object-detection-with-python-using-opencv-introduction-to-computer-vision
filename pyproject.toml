@@ -5,6 +5,8 @@ description = "OpenCV object detection and feature extraction demos from Medium 
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "pydantic>=2.10.0",
+    "pytest>=8.0",
     "imageai>=3.0.3",
     "matplotlib>=3.10.9",
     "numpy>=2.4.4",
@@ -25,3 +27,7 @@ packages = ["src/opencv_demos"]
 
 [tool.uv]
 package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

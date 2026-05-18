@@ -31,7 +31,6 @@ def _present_figure(fig: plt.Figure, cfg: dict[str, Any], name: str) -> Path | N
     save = bool(out.get("save_figures", True))
     show = bool(out.get("show_figures", True))
     saved: Path | None = None
-
     if save:
         dpi, fmt = _figure_settings(cfg)
         saved = _figures_dir(cfg) / f"{name}.{fmt}"
@@ -44,7 +43,9 @@ def _present_figure(fig: plt.Figure, cfg: dict[str, Any], name: str) -> Path | N
     return saved
 
 
-def _show_bgr(image: np.ndarray, cfg: dict[str, Any], name: str, title: str | None = None) -> Path | None:
+def _show_bgr(
+    image: np.ndarray, cfg: dict[str, Any], name: str, title: str | None = None
+) -> Path | None:
     fig, ax = plt.subplots()
     ax.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
     if title:
@@ -71,7 +72,6 @@ def cascade_face_detection(cfg: dict[str, Any]) -> None:
         ax.set_yticks([])
     fig.tight_layout()
     _present_figure(fig, cfg, "cascade_grayscale")
-
     cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
     face_cascade = cv2.CascadeClassifier(cascade_path)
     faces = face_cascade.detectMultiScale(
@@ -79,7 +79,6 @@ def cascade_face_detection(cfg: dict[str, Any]) -> None:
         scaleFactor=float(det.get("scale_factor", 1.1)),
         minNeighbors=int(det.get("min_neighbors", 5)),
     )
-
     for x, y, w, h in faces:
         cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
@@ -90,13 +89,11 @@ def hog_pedestrian_detection(cfg: dict[str, Any]) -> None:
     det = (cfg.get("detection") or {}).get("hog") or {}
     hog = cv2.HOGDescriptor()
     hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
-
     img = cv2.imread(str(asset_path(cfg, "Pedestrian_1.jpg")))
     if img is None:
         raise FileNotFoundError("Could not load Pedestrian_1.jpg")
 
     _show_bgr(img, cfg, "hog_input", title="Input image")
-
     win_stride = tuple(det.get("win_stride", [8, 8]))
     padding = tuple(det.get("padding", [32, 32]))
     pedestrians, _weights = hog.detectMultiScale(
@@ -105,7 +102,6 @@ def hog_pedestrian_detection(cfg: dict[str, Any]) -> None:
         padding=padding,
         scale=float(det.get("scale", 1.05)),
     )
-
     for x, y, w, h in pedestrians:
         cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
@@ -125,7 +121,6 @@ def harris_corner_detection(cfg: dict[str, Any]) -> None:
 
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     gray = np.float32(gray)
-
     dest = cv2.cornerHarris(
         gray,
         int(det.get("block_size", 2)),
@@ -135,7 +130,6 @@ def harris_corner_detection(cfg: dict[str, Any]) -> None:
     dest = cv2.dilate(dest, None)
     ratio = float(det.get("threshold_ratio", 0.01))
     img[dest > ratio * dest.max()] = [0, 0, 255]
-
     _show_bgr(img, cfg, "harris_corners", title="Harris corners")
 
 
@@ -157,7 +151,9 @@ def sift_keypoints(cfg: dict[str, Any]) -> None:
         None,
         flags=cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS,
     )
-    _show_bgr(img_keypoints, cfg, "sift_keypoints", title=f"SIFT keypoints ({len(keypoints)})")
+    _show_bgr(
+        img_keypoints, cfg, "sift_keypoints", title=f"SIFT keypoints ({len(keypoints)})"
+    )
 
 
 def orb_keypoints(cfg: dict[str, Any]) -> None:
@@ -174,13 +170,17 @@ def orb_keypoints(cfg: dict[str, Any]) -> None:
         color=(0, 255, 0),
         flags=0,
     )
-    _show_bgr(img_keypoints, cfg, "orb_keypoints", title=f"ORB keypoints ({len(keypoints)})")
+    _show_bgr(
+        img_keypoints, cfg, "orb_keypoints", title=f"ORB keypoints ({len(keypoints)})"
+    )
 
 
 def orb_feature_matching(cfg: dict[str, Any]) -> None:
     det = (cfg.get("detection") or {}).get("orb_match") or {}
     query_img = cv2.imread(str(asset_path(cfg, "box.png")), cv2.IMREAD_GRAYSCALE)
-    train_img = cv2.imread(str(asset_path(cfg, "box_in_scene.png")), cv2.IMREAD_GRAYSCALE)
+    train_img = cv2.imread(
+        str(asset_path(cfg, "box_in_scene.png")), cv2.IMREAD_GRAYSCALE
+    )
     if query_img is None or train_img is None:
         raise FileNotFoundError("Could not load box.png or box_in_scene.png")
 
@@ -195,7 +195,6 @@ def orb_feature_matching(cfg: dict[str, Any]) -> None:
     matches = matcher.match(query_descriptors, train_descriptors)
     matches = sorted(matches, key=lambda match: match.distance)
     max_matches = int(det.get("max_matches", 30))
-
     query_bgr = cv2.cvtColor(query_img, cv2.COLOR_GRAY2BGR)
     train_bgr = cv2.cvtColor(train_img, cv2.COLOR_GRAY2BGR)
     final_img = cv2.drawMatches(
@@ -220,4 +219,3 @@ DEMOS = {
     "orb": orb_keypoints,
     "match": orb_feature_matching,
 }
-

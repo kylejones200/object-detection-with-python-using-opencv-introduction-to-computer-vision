@@ -6,7 +6,7 @@ from typing import Any
 
 import yaml
 
-from opencv_demos.paths import DEFAULT_CONFIG_PATH, LOCAL_CONFIG_PATH, PROJECT_ROOT
+from opencv_demos.paths import DEFAULT_CONFIG_PATH, LOCAL_CONFIG_PATH
 
 ALL_DEMOS = ("cascade", "hog", "harris", "sift", "orb", "match")
 
@@ -45,7 +45,9 @@ def configure_logging(cfg: dict[str, Any]) -> None:
     )
 
 
-def selected_demos(cfg: dict[str, Any], cli_demos: list[str] | None = None) -> list[str]:
+def selected_demos(
+    cfg: dict[str, Any], cli_demos: list[str] | None = None
+) -> list[str]:
     if cli_demos:
         if "all" in cli_demos:
             return list(ALL_DEMOS)

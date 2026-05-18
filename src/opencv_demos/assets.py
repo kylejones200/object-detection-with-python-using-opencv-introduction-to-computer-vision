@@ -31,7 +31,6 @@ def ensure_assets(cfg: dict[str, Any]) -> None:
     directory = assets_dir(cfg)
     directory.mkdir(parents=True, exist_ok=True)
     base = _opencv_samples_base(cfg)
-
     for local_name, remote_name in files.items():
         path = directory / local_name
         if path.exists():

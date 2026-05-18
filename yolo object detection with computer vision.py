@@ -1,30 +1,24 @@
 """Generated from Jupyter notebook: Computer vision with Yolo and Webcam
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
-from imageai import Detection
+
 import cv2
 import wget
+from imageai import Detection
 
 
 def notebook_step_002() -> None:
-    url = 'https://github.com<your_key_here>/1.0/yolo.h5'
-
-    modelpath = wget.download(url)
+    url = "https://github.com<your_key_here>/1.0/yolo.h5"
+    wget.download(url)
 
 
 def notebook_step_003() -> None:
     yolo = Detection.ObjectDetection()
-
     yolo.setModelTypeAsYOLOv3()
-
     yolo.setModelPath(modelpath)
-
     yolo.loadModel()
-
     cam = cv2.VideoCapture(1)
-
     cam.set(cv2.CAP_PROP_FRAME_WIDTH, 1300)
-
     cam.set(cv2.CAP_PROP_FRAME_HEIGHT, 1500)
 
 
@@ -56,6 +50,7 @@ def main() -> None:
     notebook_step_002()
     notebook_step_003()
     read_frames()
+
 
 if __name__ == "__main__":
     main()
